@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Regex Challenge</title>
+<meta name="theme-color" content="#0e1015" />
+<meta name="color-scheme" content="dark" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<button class="sound-toggle js-sound-toggle" type="button" aria-pressed="true" title="Turn sound on or off" aria-label="Sound on">
+  <svg class="sound-toggle__icon icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 8a5 5 0 0 1 0 8"/></svg>
+  <svg class="sound-toggle__icon icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M17 9l6 6M23 9l-6 6"/></svg>
+  <span class="sound-toggle__label">Sound on</span>
+</button>
+
+<main class="stage">
+
+  <!-- WELCOME SCREEN -->
+  <section id="screen-welcome" class="screen is-active" aria-labelledby="welcome-title">
+    <div class="panel panel--center">
+      <h1 id="welcome-title" class="title-xl">Regex Challenge<span class="cursor" aria-hidden="true">_</span></h1>
+      <p class="lede">
+        We show you a pattern, and you type a string that matches it. Points drop every second, so answer fast.
+      </p>
+      <ul class="rules">
+        <li>10 points for a correct match</li>
+        <li>1 point off for every second you take</li>
+        <li>Stuck? Open the hint.</li>
+      </ul>
+      <button id="btn-start" class="btn btn--primary" type="button">Start Game</button>
+    </div>
+  </section>
+
+  <!-- LEVELS SCREEN -->
+  <section id="screen-levels" class="screen" hidden aria-labelledby="levels-title">
+    <div class="panel">
+      <h2 id="levels-title" class="title-sm">Choose a level</h2>
+      <p class="lede">Three sets of patterns. No prerequisites — jump in anywhere.</p>
+      <div id="level-list" class="level-list"></div>
+      <div class="answer-actions">
+        <button id="btn-back-start" class="btn btn--ghost" type="button">Back</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME SCREEN -->
+  <section id="screen-game" class="screen" hidden aria-labelledby="game-title">
+    <div class="hud">
+      <div class="hud__item">
+        <span class="hud__label">Round</span>
+        <span class="hud__value"><span id="round-current">1</span>/<span id="round-total">10</span></span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">Score</span>
+        <span class="hud__value" id="score-value">0</span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">Combo</span>
+        <span class="hud__value hud__value--combo" id="combo-value">x1</span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">Points now</span>
+        <span class="hud__value hud__value--timer" id="live-points">+10</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 id="game-title" class="pattern-heading">Match this pattern</h2>
+      <p class="regex-display" id="regex-display"></p>
+      <p id="pattern-announce" class="visually-hidden" aria-live="polite"></p>
+
+      <button id="btn-hint" class="btn btn--ghost btn--small" type="button" aria-expanded="false" aria-controls="hint-text">
+        Hint
+      </button>
+      <p id="hint-text" class="hint-text" hidden></p>
+
+      <form id="answer-form" class="answer-form" autocomplete="off">
+        <label for="answer-input" class="visually-hidden">Type a string that matches the pattern</label>
+        <div class="answer-row">
+          <span class="answer-caret" aria-hidden="true">&gt;</span>
+          <input
+            id="answer-input"
+            class="answer-input"
+            type="text"
+            placeholder="type a matching string…"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+          />
+        </div>
+        <div class="answer-actions">
+          <button type="submit" class="btn btn--primary">Submit</button>
+          <button type="button" id="btn-skip" class="btn btn--ghost">Skip</button>
+        </div>
+      </form>
+
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+      <p id="timer-announce" class="visually-hidden" aria-live="polite"></p>
+
+      <button id="btn-exit-level" class="btn btn--ghost btn--small btn--exit" type="button">Back to levels</button>
+    </div>
+  </section>
+
+  <!-- END SCREEN -->
+  <section id="screen-end" class="screen" hidden aria-labelledby="end-title">
+    <div class="panel panel--center">
+      <h2 id="end-title" class="title-xl">Your score<span class="cursor" aria-hidden="true">_</span></h2>
+      <p class="score-huge" id="final-score">0</p>
+      <p class="score-sub" id="final-summary"></p>
+      <p class="score-rank" id="final-rank"></p>
+      <div class="end-actions">
+        <button id="btn-restart" class="btn btn--primary" type="button">Play Again</button>
+        <button id="btn-levels" class="btn btn--ghost" type="button">All levels</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="sound.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
